@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* Default (pre-hydration fallback) = DARK. The inline FOUC script in
+   layout.tsx sets [data-theme] before paint, so :root only matters when
+   JS is disabled. */
+:root {
+  --bg: #06080f;
+  --bg-dark: #06080f;
+  --fg: #f3f6f9;
+  --subtext: #A1AABB;
+  --muted: #8394A3;
+  --gray0: #191e28;
+  --gray1: #1c212c;
+  --gray2: #232a36;
+  --line: #313342;
+  --surface: #1c212c;
+  --red: #cb7c94;
+  --green: #b7cc85;
+  --yellow: #dfbd76;
+  --blue: #7fb4ca;
+  --cyan: #7aa89f;
+  --magenta: #ff8dd7;
+  --orange: #deba87;
+  --accent: #e0c15a;
+  --purple: #a3b5d6;
+}
+
+[data-theme="dark"] {
+  --bg: #06080f;
+  --bg-dark: #06080f;
+  --fg: #f3f6f9;
+  --subtext: #A1AABB;
+  --muted: #8394A3;
+  --gray0: #191e28;
+  --gray1: #1c212c;
+  --gray2: #232a36;
+  --line: #313342;
+  --surface: #1c212c;
+  --red: #cb7c94;
+  --green: #b7cc85;
+  --yellow: #dfbd76;
+  --blue: #7fb4ca;
+  --cyan: #7aa89f;
+  --magenta: #ff8dd7;
+  --orange: #deba87;
+  --accent: #e0c15a;
+  --purple: #a3b5d6;
+}
+
+[data-theme="light"] {
+  /* Kanagawa Lotus inspired */
+  --bg: #f2ecbc;
+  --bg-dark: #e9e1a6;
+  --fg: #1f1f28;
+  --subtext: #4d4c5c;
+  --muted: #6a6a7a;
+  --gray0: #e9e1a6;
+  --gray1: #e4d8a2;
+  --gray2: #dccf92;
+  --line: #cebd7c;
+  --surface: #e4d8a2;
+  --red: #c84053;
+  --green: #6f894e;
+  --yellow: #77713f;
+  --blue: #4d699b;
+  --cyan: #597b75;
+  --magenta: #b35c8b;
+  --orange: #cc6d00;
+  --accent: #cc6d00;
+  --purple: #624c83;
+}
+
+/* @theme inline references the CSS vars so Tailwind utilities
+   (bg-bg, text-fg, bg-surface, ...) automatically follow data-theme. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-dark: var(--bg-dark);
+  --color-fg: var(--fg);
+  --color-subtext: var(--subtext);
+  --color-muted: var(--muted);
+  --color-gray0: var(--gray0);
+  --color-gray1: var(--gray1);
+  --color-gray2: var(--gray2);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-red: var(--red);
+  --color-green: var(--green);
+  --color-yellow: var(--yellow);
+  --color-blue: var(--blue);
+  --color-cyan: var(--cyan);
+  --color-magenta: var(--magenta);
+  --color-orange: var(--orange);
+  --color-accent: var(--accent);
+  --color-purple: var(--purple);
+  --font-sans: "Space Grotesk", sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: "Space Grotesk", sans-serif;
+  transition: background-color 150ms ease, color 150ms ease;
+}

@@ -1,0 +1,8 @@
+project: task-board
+stack: Next.js 15 + TypeScript + Tailwind 4 + SQLite (Drizzle ORM)
+testing:
+  unit: vitest
+  e2e: playwright
+  strict_tdd: true
+artifact_store: openspec
+created: 2026-04-06
